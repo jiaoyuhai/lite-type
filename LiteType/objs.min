@@ -1,0 +1,84 @@
+#============================================================================
+ifndef OBJSDIR
+	$(error OBJSDIR must be defined)
+endif
+
+PRJDIR        = ..#
+TARGETDIR     = $(PRJDIR)/$(OBJSDIR)#
+LIBDIR        = $(PRJDIR)/$(OBJSDIR)#
+TOOLS_PATH    = $(PRJDIR)/xMake#
+TARGET        = LiteType#                 # Output name
+
+ROOT_PATH     = .#
+
+SRC_PATH      = $(ROOT_PATH)
+				
+INC_PATH      = $(SRC_PATH)
+			
+SRC_FILES = LiteCodec.c \
+			LiteCreator.c \
+			LiteBitFile.c \
+			LiteBitFileDecoder.c \
+			LiteBitFileEncoder.c \
+			LiteCombineFile.c \
+			LiteCombineFileDecoder.c \
+			LiteCombineFileEncoder.c \
+			LiteLayout.c \
+			LiteLoader.c \
+			LiteRaster.c \
+			LiteSystem.c \
+			LiteType.c \
+			LiteVectorCommon.c \
+			LiteVectorFile.c \
+			LiteVectorFileDecoder.c \
+			LiteVectorFileEncoder.c \
+			TrueTypeFile.c \
+			UnicodeSection.c \
+			
+CPP_OBJS      = $(addprefix $(OBJSDIR)/,$(filter %.opp,$(SRC_FILES:.cpp=.opp)))
+C_OBJS        = $(addprefix $(OBJSDIR)/,$(filter %.o,$(SRC_FILES:.c=.o)))
+A_OBJS        = $(addprefix $(OBJSDIR)/,$(filter %.osm,$(SRC_FILES:.s=.osm)))
+OBJS          = $(C_OBJS) $(A_OBJS) $(CPP_OBJS)
+
+# set the search path
+vpath %.cpp $(SRC_PATH)#
+vpath %.c   $(SRC_PATH)#
+vpath %.s   $(SRC_PATH)#
+
+
+PRJ_DEFINE =#
+				
+LIBS += #
+# --------------------------------------------
+# C and CPP Files dependency list
+# --------------------------------------------
+ifeq ($(MAKECMDGOALS),)
+ifneq ($(C_OBJS),)
+-include $(C_OBJS:.o=.dep)
+endif
+ifneq ($(CPP_OBJS),)
+-include $(CPP_OBJS:.opp=.depp)
+endif
+ifneq ($(A_OBJS),)
+-include $(A_OBJS:.osm=.depa)
+endif
+else
+ifeq ($(filter all,$(MAKECMDGOALS)),all)
+ifneq ($(C_OBJS),)
+-include $(C_OBJS:.o=.dep)
+endif
+ifneq ($(CPP_OBJS),)
+-include $(CPP_OBJS:.opp=.depp)
+endif
+ifneq ($(A_OBJS),)
+-include $(A_OBJS:.osm=.depa)
+endif
+endif
+endif
+
+# --------------------------------------------
+# ASM file dependency list
+# --------------------------------------------
+#bootblock.o : bootblock.s
+#bootblock.o : system.h
+#============================================================================

@@ -19,3 +19,17 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+FreeType License Notice
+=======================
+
+The LiteTypeRaster.c file in this project is based on the FreeType font
+engine's rasterization algorithms.
+
+Portions of this software are copyright © 2000-2025 The FreeType
+Project (https://freetype.org). All rights reserved.
+
+The FreeType Project is distributed under the FreeType License (FTL).
+For more information, please refer to https://freetype.org/license.html.

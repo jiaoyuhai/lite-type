@@ -1,0 +1,58 @@
+# ==============================================================================
+# LiteType - 跨平台字体引擎项目
+#
+# 项目结构：
+#   LiteType/          - 核心 C 引擎（静态库）
+#   LiteTypeGeneric/   - C++ 封装层（静态库）
+#   LiteTypeCreater/   - MFC GUI 工具（可执行文件，仅 Windows）
+#
+# 构建方式：
+#   cmake -B build
+#   cmake --build build
+# ==============================================================================
+
+cmake_minimum_required(VERSION 3.16)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
+
+# ---- 项目定义 ----
+project(LiteType
+    VERSION     1.0.0
+    DESCRIPTION "Lightweight font engine for bitmap and vector font processing"
+    LANGUAGES   C CXX
+)
+
+# ---- C++ 标准 ----
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+# ---- 构建输出目录 ----
+# 目标文件输出到根目录下的 Debug/Release 目录
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/$<CONFIG>")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/$<CONFIG>")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/$<CONFIG>")
+
+# ---- 第三方依赖 ----
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+include(FetchFreetype)
+
+# ---- 子项目 ----
+add_subdirectory(LiteType)
+add_subdirectory(LiteTypeGeneric)
+add_subdirectory(LiteTypeCreater)
+
+# ---- 测试（可选） ----
+# 仅在构建测试时添加测试子目录
+option(LITETYPE_BUILD_TESTS "Build LiteType test targets" OFF)
+if(LITETYPE_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(LiteType/tests)
+endif()
+
+option(LITETYPE_BUILD_SAMPLES "Build LiteType sample targets" OFF)
+if(LITETYPE_BUILD_SAMPLES)
+    add_subdirectory(samples)
+endif()

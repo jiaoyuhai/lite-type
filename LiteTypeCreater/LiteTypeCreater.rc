@@ -1,0 +1,502 @@
+// Microsoft Visual C++ generated resource script.
+//
+#pragma code_page(65001)
+
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#ifndef APSTUDIO_INVOKED
+#include "targetver.h"
+#endif
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// 中文(简体，中国) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#ifndef APSTUDIO_INVOKED\r\n"
+    "#include ""targetver.h""\r\n"
+    "#endif\r\n"
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)\r\n"
+    "LANGUAGE 4, 2\r\n"
+    "#pragma code_page(936)\r\n"
+    "#include ""res\\LiteTypeCreater.rc2""  // 非Microsoft Visual C++ 编辑的资源\n"
+    "#include ""l.CHS\\afxres.rc""      // 标准组件\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 170, 62
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "关于 LiteTypeCreater"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,14,14,20,20
+    LTEXT           "LiteTypeCreater，1.0.0 版",IDC_STATIC,42,14,114,8,SS_NOPREFIX
+    LTEXT           "Copyright @2026",IDC_STATIC,42,26,114,8
+    DEFPUSHBUTTON   "确定",IDOK,113,41,50,14,WS_GROUP
+END
+
+IDD_LITETYPECREATER_DIALOG DIALOGEX 0, 0, 564, 312
+STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "LiteType Creater v1.0.0"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    COMBOBOX        IDC_COMBO_INPUT,5,9,200,12,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...(&O)",IDC_BUTTON_INPUT_OPEN,209,9,20,12
+    CONTROL         "",IDC_LIST_CHARSET,"SysListView32",LVS_REPORT | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP,5,35,223,135
+    CONTROL         "全选/全不选",IDC_CHECK_CHARSET_ALL,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,178,170,49,11
+    CONTROL         "",IDC_CHECK_CHARSET_BMP,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,9,193,8,11
+    COMBOBOX        IDC_COMBO_INPUT_BMP,22,192,176,12,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...(&B)",IDC_BUTTON_INPUT_BMP,204,192,20,12
+    CONTROL         "0",IDC_CHECK_CHARSET_TXT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,9,223,8,11
+    COMBOBOX        IDC_COMBO_INPUT_TXT,22,222,147,12,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...(&T)",IDC_BUTTON_INPUT_TXT,173,222,20,12
+    CONTROL         "矢量(&V)",IDC_RADIO_VECT,"Button",BS_AUTORADIOBUTTON | BS_VCENTER | WS_GROUP,30,261,36,9
+    CONTROL         "点阵(&M)",IDC_RADIO_BITMAP,"Button",BS_AUTORADIOBUTTON | BS_VCENTER,68,261,35,9
+    CONTROL         "灰度(&G)",IDC_RADIO_GREY,"Button",BS_AUTORADIOBUTTON | BS_VCENTER | WS_GROUP,142,261,40,9
+    CONTROL         "单色(&M)",IDC_RADIO_MONO,"Button",BS_AUTORADIOBUTTON | BS_VCENTER,184,261,37,9
+    COMBOBOX        IDC_COMBO_SIZE,58,279,48,12,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "压缩(&C)",IDC_RADIO_COMPRESS,"Button",BS_AUTORADIOBUTTON | BS_VCENTER | WS_GROUP,142,280,40,9
+    CONTROL         "不压缩(&U)",IDC_RADIO_UNCOMPRESS,"Button",BS_AUTORADIOBUTTON | BS_VCENTER,184,280,44,9
+    COMBOBOX        IDC_COMBO_OUTPUT,5,295,200,12,CBS_DROPDOWN | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...(&P)",IDC_BUTTON_OUTPUT_OPEN,208,295,20,12
+    PUSHBUTTON      "GOTO(&G)",IDC_BUTTON_GOTO,521,245,35,12
+    EDITTEXT        IDC_EDIT_CODE,481,245,35,12,ES_CENTER | ES_UPPERCASE
+    CONTROL         "",IDC_SLIDER_CODE,"msctls_trackbar32",TBS_AUTOTICKS | TBS_BOTH | WS_TABSTOP,246,241,211,17
+    DEFPUSHBUTTON   "生成(&S)",IDC_BUILD,457,278,48,12
+    PUSHBUTTON      "退出(&E)",IDCANCEL,457,295,48,12
+    GROUPBOX        "输入（选择矢量字库文件）",IDC_STATIC_GROUP_INPUT,1,0,232,25
+    RTEXT           "尺寸（像素）：",IDC_STATIC_SIZE,2,280,54,9
+    GROUPBOX        "",IDC_STATIC_COMPRESS,138,272,90,20
+    GROUPBOX        "字符集",IDC_STATIC_GROUP_CHARSET,1,25,232,220
+    GROUPBOX        "输出（LiteType文件）",IDC_STATIC_OUTPUT,1,247,232,64
+    RTEXT           "灰度：",IDC_STATIC_DEPTH,112,261,24,9
+    GROUPBOX        "",IDC_STATIC_GROUP_DEPTH,138,253,90,20
+    RTEXT           "压缩：",IDC_STATIC_COMPRESS_STR,112,280,24,9
+    GROUPBOX        "选择BMP文件目录",IDC_STATIC_BMP,5,182,224,28
+    GROUPBOX        "选择文本文件",IDC_STATIC_TXT,5,212,224,28
+    GROUPBOX        "生成",IDC_STATIC_BUILD,237,267,326,44
+    CONTROL         "",IDC_PROGRESS_ALL,"msctls_progress32",PBS_SMOOTH | WS_BORDER,241,278,210,12
+    LTEXT           "0%",IDC_STATIC_PROGRESS_PER,241,295,33,9
+    RTEXT           "0/0",IDC_STATIC_PROGRESS_NUM,390,295,61,9
+    GROUPBOX        "预览",IDC_STATIC_PREVIEW,238,1,325,263
+    GROUPBOX        "拖动以改变编码",IDC_STATIC_SLIDER_CODE,243,234,218,26
+    GROUPBOX        "码值",IDC_STATIC_CODE,465,234,98,26
+    GROUPBOX        "字符宽度",IDC_STATIC_WIDTH_STR,464,35,99,26
+    CTEXT           "0",IDC_STATIC_WIDTH,472,45,84,11,0,WS_EX_STATICEDGE
+    GROUPBOX        "字符高度",IDC_STATIC_HEIGHT_STR,464,62,99,26
+    CTEXT           "0",IDC_STATIC_HEIGHT,472,73,84,11,0,WS_EX_STATICEDGE
+    CONTROL         "",IDC_STATIC_VIEW,"Static",SS_BLACKFRAME,241,9,220,220,WS_EX_STATICEDGE
+    RTEXT           "格式：",IDC_STATIC_FORMAT,2,261,26,9
+    GROUPBOX        "",IDC_STATIC_GROUP_DEPTH2,28,253,80,20
+    PUSHBUTTON      "保存图形",IDC_BUTTON_SAVE,511,295,45,12
+    EDITTEXT        IDC_EDIT_SCALE,472,189,84,12,ES_CENTER | ES_UPPERCASE | ES_NUMBER
+    GROUPBOX        "图形放大",IDC_STATIC_SCALE,465,179,99,26
+    PUSHBUTTON      "多字库组合",IDC_BUTTON_GCF,510,278,46,13
+    GROUPBOX        "水平偏移",IDC_STATIC_XOFFSET_STR,464,91,99,26
+    CTEXT           "0",IDC_STATIC_XOFFSET,472,101,84,11,0,WS_EX_STATICEDGE
+    CONTROL         "UTF8",IDC_CHECK_UTF8,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,200,223,29,10
+    GROUPBOX        "步进宽度",IDC_STATIC_ADVANCE_STR,464,150,99,26
+    CTEXT           "0",IDC_STATIC_ADVANCE,472,160,84,11,0,WS_EX_STATICEDGE
+    GROUPBOX        "垂直偏移",IDC_STATIC_YOFFSET_STR,464,120,99,26
+    CTEXT           "0",IDC_STATIC_YOFFSET,472,130,84,11,0,WS_EX_STATICEDGE
+    GROUPBOX        "字体高度",IDC_STATIC_FONTHEIGHT_STR,464,6,99,26
+    CTEXT           "0",IDC_STATIC_FONTHEIGHT,472,17,84,11,0,WS_EX_STATICEDGE
+    LTEXT           "0x",IDC_STATIC_PREFIX,472,247,8,8
+    GROUPBOX        "绘制格式",IDC_STATIC_DRAW,465,207,99,26
+    CONTROL         "Outline",IDC_RADIO_DRAWOUTLINE,"Button",BS_AUTORADIOBUTTON | WS_GROUP,474,217,38,10
+    CONTROL         "Bitmap",IDC_RADIO_DRAWBITMAP,"Button",BS_AUTORADIOBUTTON,522,217,38,10
+    LTEXT           "",IDC_STATIC_STATUS,267,295,123,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+IDR_MAINFRAME           ICON                    "res\\LiteTypeCreater.ico"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080403a8"
+        BEGIN
+            VALUE "CompanyName", "WWD12"
+            VALUE "FileDescription", "WWD12"
+            VALUE "FileVersion", "1.0.0"
+            VALUE "InternalName", "LiteTypeCreater.exe"
+            VALUE "LegalCopyright", "(C)Gemsea。保留所有权利。"
+            VALUE "OriginalFilename", "LiteTypeCreater.exe"
+            VALUE "ProductName", "LiteTypeCreater"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 936
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 163
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 55
+    END
+
+    IDD_LITETYPECREATER_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 1
+        RIGHTMARGIN, 563
+        TOPMARGIN, 1
+        BOTTOMMARGIN, 311
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// AFX_DIALOG_LAYOUT
+//
+
+IDD_ABOUTBOX AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+IDD_LITETYPECREATER_DIALOG AFX_DIALOG_LAYOUT
+BEGIN
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_ABOUTBOX            "关于 LiteTypeCreater(&A)..."
+    IDS_FILTER_VECTOR       "矢量字库(*.ttf;*.ttc;*.otf;*.lvf;*.lbf;*.lcf;*.bdf)"
+    IDS_FILTER_TXT          "文本文件(*.txt)"
+    IDS_FILTER_ALL          "全部文件(*.*)"
+    IDS_TITLE_BMPPATH       "请选择BMP文件所在位置："
+    IDS_TITLE_OUTPUTPATH    "请选择输出文件所在位置："
+    IDS_COL_CODERANGE       "编码区间"
+    IDS_COL_COMMENT         "编码说明"
+    IDS_0000_007F           "C0控制符及基本拉丁文 (C0 Control and Basic Latin)"
+    IDS_0080_00FF           "C1控制符及拉丁文补充-1 (C1 Control and Latin 1 Supplement)"
+    IDS_0100_017F           "拉丁文扩展-A (Latin Extended-A)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_0180_024F           "拉丁文扩展-B (Latin Extended-B)"
+    IDS_0250_02AF           "国际音标扩展 (IPA Extensions)"
+    IDS_02B0_02FF           "空白修饰字母 (Spacing Modifiers)"
+    IDS_0300_036F           "结合用读音符号 (Combining Diacritics Marks)"
+    IDS_0370_03FF           "希腊文及科普特文 (Greek and Coptic)"
+    IDS_0400_04FF           "西里尔字母 (Cyrillic)"
+    IDS_0500_052F           "西里尔字母补充 (Cyrillic Supplement)"
+    IDS_0530_058F           "亚美尼亚语 (Armenian)"
+    IDS_0590_05FF           "希伯来文 (Hebrew)"
+    IDS_0600_06FF           "阿拉伯文 (Arabic)"
+    IDS_0700_074F           "叙利亚文 (Syriac)"
+    IDS_0750_077F           "阿拉伯文补充 (Arabic Supplement)"
+    IDS_0780_07BF           "马尔代夫语 (Thaana)"
+    IDS_07C0_077F           "西非書面語言 (N'Ko)"
+    IDS_0800_085F           "阿维斯塔语及巴列维语 (Avestan and Pahlavi)"
+    IDS_0860_087F           "Mandaic"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_0880_08AF           "撒马利亚语 (Samaritan)"
+    IDS_0900_097F           "天城文书 (Devanagari)"
+    IDS_0980_09FF           "孟加拉语 (Bengali)"
+    IDS_0A00_0A7F           "锡克教文 (Gurmukhi)"
+    IDS_0A80_0AFF           "古吉拉特文 (Gujarati)"
+    IDS_0B00_0B7F           "奥里亚文 (Oriya)"
+    IDS_0B80_0BFF           "泰米尔文 (Tamil)"
+    IDS_0C00_0C7F           "泰卢固文 (Telugu)"
+    IDS_0C80_0CFF           "卡纳达文 (Kannada)"
+    IDS_0D00_0D7F           "德拉维族语 (Malayalam)"
+    IDS_0D80_0DFF           "僧伽罗语 (Sinhala)"
+    IDS_0E00_0E7F           "泰文 (Thai)"
+    IDS_0E80_0EFF           "老挝文 (Lao)"
+    IDS_0F00_0FFF           "藏文 (Tibetan)"
+    IDS_1000_109F           "缅甸语 (Myanmar)"
+    IDS_10A0_10FF           "格鲁吉亚语 (Georgian)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_1100_11FF           "朝鲜文 (Hangul Jamo)"
+    IDS_1200_137F           "埃塞俄比亚语 (Ethiopic)"
+    IDS_1380_139F           "埃塞俄比亚语补充 (Ethiopic Supplement)"
+    IDS_13A0_13FF           "切罗基语 (Cherokee)"
+    IDS_1400_167F           "统一加拿大土著语音节 (Unified Canadian Aboriginal Syllabics)"
+    IDS_1680_169F           "欧甘字母 (Ogham)"
+    IDS_16A0_16FF           "如尼文 (Runic)"
+    IDS_1700_171F           "塔加拉语 (Tagalog)"
+    IDS_1720_173F           "Hanunóo"
+    IDS_1740_175F           "Buhid"
+    IDS_1760_177F           "Tagbanwa"
+    IDS_1780_17FF           "高棉语 (Khmer)"
+    IDS_1800_18AF           "蒙古文 (Mongolian)"
+    IDS_18B0_18FF           "Cham"
+    IDS_1900_194F           "Limbu"
+    IDS_1950_197F           "德宏泰语 (Tai Le)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_1980_19DF           "新傣仂语 (New Tai Lue)"
+    IDS_19E0_19FF           "高棉语记号 (Kmer Symbols)"
+    IDS_1A00_1A1F           "Buginese"
+    IDS_1A20_1A5F           "Batak"
+    IDS_1A80_1AEF           "Lanna"
+    IDS_1B00_1B7F           "巴厘语 (Balinese)"
+    IDS_1B80_1BB0           "巽他语 (Sundanese)"
+    IDS_1BC0_1BFF           "Pahawh Hmong"
+    IDS_1C00_1C4F           "雷布查语(Lepcha)"
+    IDS_1C50_1C7F           "Ol Chiki"
+    IDS_1C80_1CDF           "曼尼普尔语 (Meithei/Manipuri)"
+    IDS_1D00_1D7F           "语音学扩展 (Phonetic Extensions)"
+    IDS_1D80_1DBF           "语音学扩展补充 (Phonetic Extensions Supplement)"
+    IDS_1DC0_1DFF           "结合用读音符号补充 (Combining Diacritics Marks Supplement)"
+    IDS_1E00_1EFF           "拉丁文扩充附加 (Latin Extended Additional)"
+    IDS_1F00_1FFF           "希腊语扩充 (Greek Extended)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_2000_206F           "常用标点 (General Punctuation)"
+    IDS_2070_209F           "上标及下标 (Superscripts and Subscripts)"
+    IDS_20A0_20CF           "货币符号 (Currency Symbols)"
+    IDS_20D0_20FF           "组合用记号 (Combining Diacritics Marks for Symbols)"
+    IDS_2100_214F           "字母式符号 (Letterlike Symbols)"
+    IDS_2150_218F           "数字形式 (Number Form)"
+    IDS_2190_21FF           "箭头 (Arrows)"
+    IDS_2200_22FF           "数学运算符 (Mathematical Operator)"
+    IDS_2300_23FF           "杂项工业符号 (Miscellaneous Technical)"
+    IDS_2400_243F           "控制图片 (Control Pictures)"
+    IDS_2440_245F           "光学识别符 (Optical Character Recognition)"
+    IDS_2460_24FF           "封闭式字母数字 (Enclosed Alphanumerics)"
+    IDS_2500_257F           "制表符 (Box Drawing)"
+    IDS_2580_259F           "方块元素 (Block Element)"
+    IDS_25A0_25FF           "几何图形 (Geometric Shapes)"
+    IDS_2600_26FF           "杂项符号 (Miscellaneous Symbols)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_2700_27BF           "印刷符号 (Dingbats)"
+    IDS_27C0_27EF           "杂项数学符号-A (Miscellaneous Mathematical Symbols-A)"
+    IDS_27F0_27FF           "追加箭头-A (Supplemental Arrows-A)"
+    IDS_2800_28FF           "盲文点字模型 (Braille Patterns)"
+    IDS_2900_297F           "追加箭头-B (Supplemental Arrows-B)"
+    IDS_2980_29FF           "杂项数学符号-B (Miscellaneous Mathematical Symbols-B)"
+    IDS_2A00_2AFF           "追加数学运算符 (Supplemental Mathematical Operator)"
+    IDS_2B00_2BFF           "杂项符号和箭头 (Miscellaneous Symbols and Arrows)"
+    IDS_2C00_2C5F           "格拉哥里字母 (Glagolitic)"
+    IDS_2C60_2C7F           "拉丁文扩展-C (Latin Extended-C)"
+    IDS_2C80_2CFF           "古埃及语 (Coptic)"
+    IDS_2D00_2D2F           "格鲁吉亚语补充 (Georgian Supplement)"
+    IDS_2D30_2D7F           "提非纳文 (Tifinagh)"
+    IDS_2D80_2DDF           "埃塞俄比亚语扩展 (Ethiopic Extended)"
+    IDS_2E00_2E7F           "追加标点 (Supplemental Punctuation)"
+    IDS_2E80_2EFF           "CJK 部首补充 (CJK Radicals Supplement)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_2F00_2FDF           "康熙字典部首 (Kangxi Radicals)"
+    IDS_2FF0_2FFF           "表意文字描述符 (Ideographic Description Characters)"
+    IDS_3000_303F           "CJK 符号和标点 (CJK Symbols and Punctuation)"
+    IDS_3040_309F           "日文平假名 (Hiragana)"
+    IDS_30A0_30FF           "日文片假名 (Katakana)"
+    IDS_3100_312F           "注音字母 (Bopomofo)"
+    IDS_3130_318F           "朝鲜文兼容字母 (Hangul Compatibility Jamo)"
+    IDS_3190_319F           "象形字注释标志 (Kanbun)"
+    IDS_31A0_31BF           "注音字母扩展 (Bopomofo Extended)"
+    IDS_31C0_31EF           "CJK 笔画 (CJK Strokes)"
+    IDS_31F0_31FF           "日文片假名语音扩展 (Katakana Phonetic Extensions)"
+    IDS_3200_32FF           "封闭式 CJK 文字和月份 (Enclosed CJK Letters and Months)"
+    IDS_3300_33FF           "CJK 兼容 (CJK Compatibility)"
+    IDS_3400_4DBF           "CJK 统一表意符号扩展 A (CJK Unified Ideographs Extension A)"
+    IDS_4DC0_4DFF           "易经六十四卦符号 (Yijing Hexagrams Symbols)"
+    IDS_4E00_9FBF           "CJK 统一表意符号 (CJK Unified Ideographs)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_A000_A48F           "彝文音节 (Yi Syllables)"
+    IDS_A490_A4CF           "彝文字根 (Yi Radicals)"
+    IDS_A500_A61F           "Vai"
+    IDS_A660_A6FF           "统一加拿大土著语音节补充 (Unified Canadian Aboriginal Syllabics Supplement)"
+    IDS_A700_A71F           "声调修饰字母 (Modifier Tone Letters)"
+    IDS_A720_A7FF           "拉丁文扩展-D (Latin Extended-D)"
+    IDS_A800_A82F           "Syloti Nagri"
+    IDS_A840_A87F           "八思巴字 (Phags-pa)"
+    IDS_A880_A8DF           "Saurashtra"
+    IDS_A900_A97F           "爪哇语 (Javanese)"
+    IDS_A980_A9DF           "Chakma"
+    IDS_AA00_AA3F           "Varang Kshiti"
+    IDS_AA40_AA6F           "Sorang Sompeng"
+    IDS_AA80_AADF           "Newari"
+    IDS_AB00_AB5F           "越南傣语 (Vi?t Thái)"
+    IDS_AB80_ABA0           "Kayah Li"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_AC00_D7AF           "朝鲜文音节 (Hangul Syllables)"
+    IDS_D800_DBFF           "High-half zone of UTF-16"
+    IDS_DC00_DFFF           "Low-half zone of UTF-16"
+    IDS_E000_F8FF           "自行使用區域 (Private Use Zone)"
+    IDS_F900_FAFF           "CJK 兼容象形文字 (CJK Compatibility Ideographs)"
+    IDS_FB00_FB4F           "字母表達形式 (Alphabetic Presentation Form)"
+    IDS_FB50_FDFF           "阿拉伯表達形式A (Arabic Presentation Form-A)"
+    IDS_FE00_FE0F           "变量选择符 (Variation Selector)"
+    IDS_FE10_FE1F           "竖排形式 (Vertical Forms)"
+    IDS_FE20_FE2F           "组合用半符号 (Combining Half Marks)"
+    IDS_FE30_FE4F           "CJK 兼容形式 (CJK Compatibility Forms)"
+    IDS_FE50_FE6F           "小型变体形式 (Small Form Variants)"
+    IDS_FE70_FEFF           "阿拉伯表達形式B (Arabic Presentation Form-B)"
+    IDS_FF00_FFEF           "半型及全型形式 (Halfwidth and Fullwidth Form)"
+    IDS_FFF0_FFFF           "特殊 (Specials)"
+    IDS_BUILD_START         "生成(&S)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_BUILD_STOP          "停止(&S)"
+    IDS_MSG_FILENOTOPEN     "指定的文件“%s”不能打开或者是不可以作为输入的文件！"
+    IDS_MSG_INPROCESSING    "请停止正在处理的任务之后再退出！"
+    IDS_TITLE_WARNING       "警告！"
+    IDS_TITLE_ERROR         "错误！"
+    IDS_MSG_NOTHING         "没有任何可处理的项目！"
+    IDS_MSG_NOINPUTFILE     "没有指定输入文件"
+    IDS_FILTER_GBF          "GB点阵字库(*.lbf)"
+    IDS_FILTER_VECTOR_EXT   "*.ttf;*.ttc;*.otf;*.lvf;*.lbf;*.lcf;*.bdf;"
+    IDS_FILTER_TXT_EXT      "*.txt"
+    IDS_FILTER_ALL_EXT      "*.*"
+    IDS_COL_CODENUM         "字符数"
+    IDS_FILTER_GVF          "GB矢量字库(*.lvf)"
+    IDS_FILTER_BITMAP       "点阵字库(*.lbf)"
+END
+
+STRINGTABLE
+BEGIN
+    IDS_FILTER_BITMAP_EXT   "*.lbf"
+    IDS_COL_INPUTSOURCE     "输入源"
+    IDS_MSG_NOOUTPUTFILE    "没有指定输出文件"
+    IDS_FILTER_BMP          "位图文件(*.bmp)"
+    IDS_FILTER_BMP_EXT      "*.bmp"
+    IDS_FILTER_GCF          "组合文件(*.lcf)"
+    IDS_FILTER_GCF_EXT      "*.lcf"
+    IDS_MSG_NOIMAGE         "没有可用图形"
+    IDS_FILTER_GBF_EXT      "*.lbf"
+    IDS_FILTER_GVF_EXT      "*.lvf"
+END
+
+#endif    // 中文(简体，中国) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+LANGUAGE 4, 2
+#pragma code_page(936)
+#include "res\LiteTypeCreater.rc2"  // 非Microsoft Visual C++ 编辑的资源
+#include "l.CHS\afxres.rc"      // 标准组件
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+
