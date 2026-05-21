@@ -115,7 +115,7 @@ LT_BOOL LiteBitFile_Probe(LT_Stream stream) {
     LT_BYTE buf[LBF_FILEHEADER_SERIALIZED_SIZE];
     LiteType_Stream_Seek(stream, 0);
     if (LiteType_Stream_Read(stream, buf, LBF_FILEHEADER_SERIALIZED_SIZE) == LBF_FILEHEADER_SERIALIZED_SIZE) {
-        LT_DIAG_LOG("LBF Probe: tag='%c%c%c%c' ver=%u", buf[0], buf[1], buf[2], buf[3], buf[4]);
+        LT_DIAG_LOG("LBF Probe: tag='%c%c%c' ver=%u", buf[0], buf[1], buf[2], buf[3]);
         if (buf[0] == 'l' && buf[1] == 'b' && buf[2] == 'f') {
             LT_DIAG_LOG("LBF Probe: matched 'lbf'");
             return LT_TRUE;

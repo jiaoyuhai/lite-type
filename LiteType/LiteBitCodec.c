@@ -24,11 +24,11 @@
  */
 int LiteType_Decoder_SetParam(LT_Decoder decoder, LT_Param nParam, LT_UINT32 dwParam)
 {
-    //if (decoder->setparam)
+    if (decoder->setparam)
     {
         return decoder->setparam(decoder, nParam, dwParam);
     }
-    //return -1;
+    return -1;
 }
 
 /**
@@ -38,11 +38,11 @@ int LiteType_Decoder_SetParam(LT_Decoder decoder, LT_Param nParam, LT_UINT32 dwP
  */
 LT_UINT32 LiteType_Decoder_GetCount(LT_Decoder decoder)
 {
-    //if (decoder->getcount)
+    if (decoder->getcount)
     {
         return decoder->getcount(decoder);
     }
-    //return 0;
+    return 0;
 }
 
 /**
@@ -125,11 +125,11 @@ int LiteType_Decoder_GetMetric(LT_Decoder decoder, LT_UINT16 nCode, LT_Metric me
  */
 int LiteType_Decoder_Decode(LT_Decoder decoder, LT_UINT16 nCode, LT_Data pData)
 {
-    //if (decoder->decode)
+    if (decoder->decode)
     {
         return decoder->decode(decoder, nCode, pData);
     }
-    //return -1;
+    return -1;
 }
 
 /**
@@ -138,7 +138,7 @@ int LiteType_Decoder_Decode(LT_Decoder decoder, LT_UINT16 nCode, LT_Data pData)
  */
 void LiteType_Decoder_Done(LT_Decoder decoder)
 {
-    //if (decoder->done)
+    if (decoder->done)
     {
         decoder->done(decoder);
     }
@@ -156,11 +156,11 @@ void LiteType_Decoder_Done(LT_Decoder decoder)
  */
 LT_UINT32 LiteType_Encoder_GetCount(LT_Encoder encoder)
 {
-    //if (encoder->getcount)
+    if (encoder->getcount)
     {
         return encoder->getcount(encoder);
     }
-    //return 0;
+    return 0;
 }
 
 /**
@@ -172,11 +172,11 @@ LT_UINT32 LiteType_Encoder_GetCount(LT_Encoder encoder)
  */
 int LiteType_Encoder_SetParam(LT_Encoder encoder, LT_Param nParam, LT_UINT32 dwParam)
 {
-    //if (encoder->setparam)
+    if (encoder->setparam)
     {
         return encoder->setparam(encoder, nParam, dwParam);
     }
-    //return -1;
+    return -1;
 }
 
 /**
@@ -187,11 +187,11 @@ int LiteType_Encoder_SetParam(LT_Encoder encoder, LT_Param nParam, LT_UINT32 dwP
  */
 int LiteType_Encoder_Delete(LT_Encoder encoder, LT_UINT16 nCode)
 {
-    //if (encoder->remove)
+    if (encoder->remove)
     {
         return encoder->remove(encoder, nCode);
     }
-    //return -1;
+    return -1;
 }
 
 /**
@@ -203,11 +203,11 @@ int LiteType_Encoder_Delete(LT_Encoder encoder, LT_UINT16 nCode)
  */
 int LiteType_Encoder_Encode(LT_Encoder encoder, LT_UINT16 nCode, LT_Data pData)
 {
-    //if (encoder->encode)
+    if (encoder->encode)
     {
         return encoder->encode(encoder, nCode, pData);
     }
-    //return -1;
+    return -1;
 }
 
 /**
@@ -217,11 +217,11 @@ int LiteType_Encoder_Encode(LT_Encoder encoder, LT_UINT16 nCode, LT_Data pData)
  */
 int LiteType_Encoder_Flush(LT_Encoder encoder)
 {
-    //if (encoder->flush)
+    if (encoder->flush)
     {
         return encoder->flush(encoder);
     }
-    //return -1;
+    return -1;
 }
 
 /**
@@ -230,7 +230,7 @@ int LiteType_Encoder_Flush(LT_Encoder encoder)
  */
 void LiteType_Encoder_Done(LT_Encoder encoder)
 {
-    //if (encoder->done)
+    if (encoder->done)
     {
         encoder->done(encoder);
     }
