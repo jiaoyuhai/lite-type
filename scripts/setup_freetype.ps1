@@ -65,10 +65,6 @@ function Invoke-BuildFreetype {
     }
 
     $freetypeLib = Join-Path $outputDir "freetype.lib"
-    if (Test-Path $freetypeLib) {
-        Write-Host "freetype.lib already exists at $outputDir" -ForegroundColor Green
-        return
-    }
 
     $freetypeProj = Join-Path $TargetDir "builds\windows\vc2010\freetype.vcxproj"
     if (-not (Test-Path $freetypeProj)) {
