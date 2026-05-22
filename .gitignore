@@ -41,3 +41,5 @@ build/
 
 # freetype 自动下载
 external/
+build-log-Release-x64.txt
+docs/msbuild-verification-report.md

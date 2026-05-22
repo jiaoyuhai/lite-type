@@ -60,12 +60,6 @@ target_include_directories(LiteType
         ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-# ---- 链接依赖 ----
-target_link_libraries(LiteType
-    PUBLIC
-        freetype
-)
-
 # ---- 编译选项 ----
 if(MSVC)
     target_compile_options(LiteType

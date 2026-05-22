@@ -24,6 +24,33 @@ $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $TargetDir = [System.IO.Path]::GetFullPath((Join-Path $scriptDir $TargetDir))
 $solutionDir = Split-Path $scriptDir -Parent
 
+$script:mutex = $null
+
+function Enter-FreeTypeLock {
+    $script:mutex = [System.Threading.Mutex]::new($false, 'Global\LiteType_SetupFreeType')
+    try {
+        $acquired = $script:mutex.WaitOne(300000)
+        if (-not $acquired) {
+            throw "Timeout waiting for FreeType setup lock (another instance may be running)"
+        }
+        Write-Host "Acquired FreeType setup lock" -ForegroundColor DarkGray
+    } catch [System.Threading.AbandonedMutexException] {
+        Write-Host "Acquired FreeType setup lock (abandoned by previous process)" -ForegroundColor DarkYellow
+    }
+}
+
+function Exit-FreeTypeLock {
+    if ($script:mutex -ne $null) {
+        try {
+            $script:mutex.ReleaseMutex()
+            Write-Host "Released FreeType setup lock" -ForegroundColor DarkGray
+        } catch {
+        }
+        $script:mutex.Dispose()
+        $script:mutex = $null
+    }
+}
+
 function Test-FreetypeExists {
     return (Test-Path (Join-Path $TargetDir 'include\ft2build.h'))
 }
@@ -65,6 +92,11 @@ function Invoke-BuildFreetype {
     }
 
     $freetypeLib = Join-Path $outputDir "freetype.lib"
+
+    if (Test-Path $freetypeLib) {
+        Write-Host "FreeType library already exists at $freetypeLib" -ForegroundColor Green
+        return
+    }
 
     $freetypeProj = Join-Path $TargetDir "builds\windows\vc2010\freetype.vcxproj"
     if (-not (Test-Path $freetypeProj)) {
@@ -115,11 +147,17 @@ function Invoke-CleanFreetype {
     }
 }
 
-# Main logic
-if ($Clean) {
-    Invoke-CleanFreetype
-} elseif ($Build) {
-    Invoke-BuildFreetype
-} else {
-    Invoke-DownloadFreetype | Out-Null
+try {
+    if ($Clean) {
+        Invoke-CleanFreetype
+    } else {
+        Enter-FreeTypeLock
+        if ($Build) {
+            Invoke-BuildFreetype
+        } else {
+            Invoke-DownloadFreetype | Out-Null
+        }
+    }
+} finally {
+    Exit-FreeTypeLock
 }

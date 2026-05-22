@@ -166,7 +166,4 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
-  <Target Name="SetupFreeType" BeforeTargets="ClCompile">
-    <Exec Command="powershell -ExecutionPolicy Bypass -File &quot;$(SolutionDir)scripts\setup_freetype.ps1&quot; -Build -Configuration $(Configuration) -Platform $(Platform)" />
-  </Target>
 </Project>

@@ -6,8 +6,15 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LiteType", "LiteType\LiteType.vcxproj", "{089CB3ED-2186-41F5-BF8F-44D0CB844326}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LiteTypeGeneric", "LiteTypeGeneric\LiteTypeGeneric.vcxproj", "{A734B88D-77B2-48AF-81F9-18C9144306BC}"
+	ProjectSection(ProjectDependencies) = postProject
+		{089CB3ED-2186-41F5-BF8F-44D0CB844326} = {089CB3ED-2186-41F5-BF8F-44D0CB844326}
+	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LiteTypeCreater", "LiteTypeCreater\LiteTypeCreater.vcxproj", "{09A8D7F3-572E-4A4F-89A9-0FCEB80FAE78}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A734B88D-77B2-48AF-81F9-18C9144306BC} = {A734B88D-77B2-48AF-81F9-18C9144306BC}
+		{089CB3ED-2186-41F5-BF8F-44D0CB844326} = {089CB3ED-2186-41F5-BF8F-44D0CB844326}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

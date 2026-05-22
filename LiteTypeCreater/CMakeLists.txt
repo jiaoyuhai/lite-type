@@ -46,8 +46,6 @@ if(WIN32)
     target_link_libraries(LiteTypeCreator
         PRIVATE
             LiteTypeGeneric
-            LiteType
-            freetype
     )
 
     # ---- MFC 静态链接配置 ----
