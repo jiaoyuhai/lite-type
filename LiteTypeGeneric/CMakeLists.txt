@@ -8,10 +8,9 @@
 # ---- 源文件清单 ----
 set(LITETYPEGENERIC_SOURCES
     LiteTypeFontEngine.cpp
-    LiteTypeViewer.h
+    LiteTypeViewer.cpp
     LiteTypePreview.cpp
     FreeTypeFontEngine.cpp
-    FreeTypeFontEngine.h
 )
 
 # LiteTypeViewFontEngine.cpp 为可选文件，仅在存在时添加

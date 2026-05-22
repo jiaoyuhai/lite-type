@@ -8,6 +8,7 @@ Release/*
 bin/*
 docs/plans/*
 build-cmake/*
+build-cmake-x64/*
 .vs/*
 .trae/*
 .clinerules/*

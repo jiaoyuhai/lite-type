@@ -37,7 +37,7 @@ set(LITETYPE_SOURCES
     LiteTypeSystem.c
     LiteTypeSystem.h
     LiteTypeSystemWin32.c
-    LiteTypeSystemRTT.c
+    #LiteTypeSystemRTT.c
     # 公共工具
     LiteVecCommon.c
     UnicodeSection.c
