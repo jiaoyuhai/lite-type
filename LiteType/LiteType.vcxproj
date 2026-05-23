@@ -109,7 +109,7 @@
     <ClCompile Include="LiteTypeCreator.c" />
     <ClCompile Include="LiteTypeRaster.c" />
     <ClCompile Include="LiteTypeSystem.c" />
-    <ClCompile Include="LiteTypeSystemWin32.c" />
+    <ClCompile Include="port\LiteTypeSystemWin32.c" />
     <ClCompile Include="LiteVecCommon.c" />
     <ClCompile Include="LiteBitCodec.c" />
     <ClCompile Include="LiteTypeSerDes.c" />
@@ -117,6 +117,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="LiteType.h" />
+    <ClInclude Include="LiteTypeConfig.h" />
     <ClInclude Include="LiteType_Def.h" />
     <ClInclude Include="LiteBitFile.h" />
     <ClInclude Include="LiteVecFile.h" />

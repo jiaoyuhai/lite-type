@@ -5,7 +5,6 @@
  * @details 实现 RT-Thread 实时操作系统的内存分配、文件 I/O 和标准库函数接口。
  *          使用 RT-Thread API 提供嵌入式平台系统调用支持。
  */
-//#include "windows.h"
 #include "LiteTypeSystem.h"
 #include "stdio.h"
 #include "stdlib.h"
@@ -86,7 +85,7 @@ LT_IOHandler LiteType_Open_Sys(const LT_CHAR *p, LT_BOOL bcreate)
  * @param size 读取大小（字节）
  * @return 实际读取的字节数
  */
-LT_INT32 LiteType_Read_Sys(LT_IOHandler f, LT_BYTE *p, LT_INT32 size)
+LT_INT32 LiteType_Read_Sys(LT_IOHandler f, LT_BYTE *p, LT_UINT32 size)
 {
     LT_SysFile handle = (LT_SysFile)f;
     return fread(p, 1, size, handle->fp);
@@ -99,7 +98,7 @@ LT_INT32 LiteType_Read_Sys(LT_IOHandler f, LT_BYTE *p, LT_INT32 size)
  * @param size 写入大小（字节）
  * @return 实际写入的字节数
  */
-LT_INT32 LiteType_Write_Sys(LT_IOHandler f, LT_BYTE *p, LT_INT32 size)
+LT_INT32 LiteType_Write_Sys(LT_IOHandler f, LT_BYTE *p, LT_UINT32 size)
 {
     LT_SysFile handle = (LT_SysFile)f;
     return fwrite(p, 1, size, handle->fp);
@@ -221,7 +220,7 @@ char *LiteType_Strcpy_Sys(char *dest, const char *src)
  */
 LT_UINT32 LiteType_Strlen_Sys(const char *s)
 {
-    return strlen(s);
+    return (LT_UINT32)strlen(s);
 }
 
 /**

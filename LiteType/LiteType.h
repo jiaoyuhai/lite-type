@@ -14,20 +14,10 @@ extern "C" {
 #endif // __cplusplus
 
 //=============================================================================
-// 特性开关宏 — 通过定义/取消定义控制编译特性
+// 特性开关宏 — 通过 LiteTypeConfig.h 或构建系统控制
 //=============================================================================
-#ifdef WIN32
-//#define ENABLE_TRUETYPEFILE
-#define ENABLE_ENCODER          // 启用编码器功能（仅 Win32 平台）
-#endif
-#define ENABLE_STREAMIO         // 启用文件流 I/O
-#define ENABLE_LITECOMBINEFILE  // 启用 GCF 组合字体格式
-#define ENABLE_LITEBITFILE      // 启用 GBF 位图字体格式
-#define ENABLE_LITEVECTORFILE   // 启用 GVF 向量字体格式
-#define ENABLE_ITALIC           // 启用斜体样式支持
-#define ENABLE_BOLD             // 启用粗体样式支持
-
-#define LT_DIAG                 // 启用诊断日志输出
+#include "LiteTypeConfig.h"
+#include <stddef.h>
 
 #ifdef LT_DIAG
 #include <stdio.h>

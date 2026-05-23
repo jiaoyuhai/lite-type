@@ -2,14 +2,71 @@ from building import *
 import os
 
 cwd = GetCurrentDir()
-src = Glob('*.c')
+src = []
 CPPPATH = [cwd]
 
-group = DefineGroup('LiteType', src, depend = [''], CPPPATH = CPPPATH)
+src += Glob('LiteType.c')
+src += Glob('LiteTypeLoader.c')
+src += Glob('LiteTypeLayout.c')
+src += Glob('LiteTypeSerDes.c')
+src += Glob('LiteTypeSystem.c')
+src += Glob('LiteTypeRaster.c')
+src += Glob('LiteBitCodec.c')
+src += Glob('LiteVecCommon.c')
+src += Glob('UnicodeSection.c')
 
-list = os.listdir(cwd)
-for item in list:
-    if os.path.isfile(os.path.join(cwd, item, 'SConscript')):
-        group = group + SConscript(os.path.join(item, 'SConscript'))
+if GetDepend('PKG_USING_LITETYPE_LBF'):
+    src += Glob('LiteBitFile.c')
+    src += Glob('LiteBitFileDecoder.c')
+
+if GetDepend('PKG_USING_LITETYPE_LVF'):
+    src += Glob('LiteVecFile.c')
+    src += Glob('LiteVecFileDecoder.c')
+
+if GetDepend('PKG_USING_LITETYPE_LCF'):
+    src += Glob('LiteCombineFile.c')
+    src += Glob('LiteCombineFileDecoder.c')
+
+if GetDepend('PKG_USING_LITETYPE_ENCODER'):
+    src += Glob('LiteTypeCreator.c')
+    if GetDepend('PKG_USING_LITETYPE_LBF'):
+        src += Glob('LiteBitFileEncoder.c')
+    if GetDepend('PKG_USING_LITETYPE_LVF'):
+        src += Glob('LiteVecFileEncoder.c')
+    if GetDepend('PKG_USING_LITETYPE_LCF'):
+        src += Glob('LiteCombineFileEncoder.c')
+
+CPPDEFINES = ['LITETYPE_CONFIGURED']
+
+if GetDepend('PKG_USING_LITETYPE_LBF'):
+    CPPDEFINES.append('ENABLE_LITEBITFILE')
+
+if GetDepend('PKG_USING_LITETYPE_LVF'):
+    CPPDEFINES.append('ENABLE_LITEVECTORFILE')
+
+if GetDepend('PKG_USING_LITETYPE_LCF'):
+    CPPDEFINES.append('ENABLE_LITECOMBINEFILE')
+
+if GetDepend('PKG_USING_LITETYPE_ENCODER'):
+    CPPDEFINES.append('ENABLE_ENCODER')
+
+if GetDepend('PKG_USING_LITETYPE_STREAMIO'):
+    CPPDEFINES.append('ENABLE_STREAMIO')
+
+if GetDepend('PKG_USING_LITETYPE_ITALIC'):
+    CPPDEFINES.append('ENABLE_ITALIC')
+
+if GetDepend('PKG_USING_LITETYPE_BOLD'):
+    CPPDEFINES.append('ENABLE_BOLD')
+
+if GetDepend('PKG_USING_LITETYPE_DIAG'):
+    CPPDEFINES.append('LT_DIAG')
+
+group = DefineGroup('LiteType', src,
+    depend = ['PKG_USING_LITETYPE'],
+    CPPPATH = CPPPATH,
+    CPPDEFINES = CPPDEFINES)
+
+group = group + SConscript(cwd + '/port/SConscript')
 
 Return('group')

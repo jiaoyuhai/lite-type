@@ -107,7 +107,7 @@ LT_UINT32 LiteCombineFile_Decoder_GetCount(LT_Decoder decoder)
  * @param decoder 解码器
  * @return 最大高度值
  */
-LT_UINT16 LiteCombineFile_Decoder_GetMaxHeight(LT_Decoder decoder)
+LT_INT16 LiteCombineFile_Decoder_GetMaxHeight(LT_Decoder decoder)
 {
     LCF_Decoder me = (LCF_Decoder)decoder;
     LT_INT16 nMaxHeight = 0;
@@ -121,7 +121,7 @@ LT_UINT16 LiteCombineFile_Decoder_GetMaxHeight(LT_Decoder decoder)
             if (h > nMaxHeight) nMaxHeight = h;
         }
     }
-    return (LT_UINT16)nMaxHeight;
+    return nMaxHeight;
 }
 
 /**
@@ -129,7 +129,7 @@ LT_UINT16 LiteCombineFile_Decoder_GetMaxHeight(LT_Decoder decoder)
  * @param decoder 解码器
  * @return 最大宽度值
  */
-LT_UINT16 LiteCombineFile_Decoder_GetMaxWidth(LT_Decoder decoder)
+LT_INT16 LiteCombineFile_Decoder_GetMaxWidth(LT_Decoder decoder)
 {
     LCF_Decoder me = (LCF_Decoder)decoder;
     LT_INT16 nMaxWidth = 0;
@@ -143,7 +143,7 @@ LT_UINT16 LiteCombineFile_Decoder_GetMaxWidth(LT_Decoder decoder)
             if (w > nMaxWidth) nMaxWidth = w;
         }
     }
-    return (LT_UINT16)nMaxWidth;
+    return nMaxWidth;
 }
 
 /**

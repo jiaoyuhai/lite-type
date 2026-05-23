@@ -9,36 +9,27 @@
 #   - 多平台系统抽象层
 # ==============================================================================
 
-# ---- 源文件清单 ----
-# 核心引擎 API
+# ---- 功能选项 ----
+option(LITETYPE_ENABLE_LBF       "Enable LBF bitmap font format"    ON)
+option(LITETYPE_ENABLE_LVF       "Enable LVF vector font format"    ON)
+option(LITETYPE_ENABLE_LCF       "Enable LCF combined font format"  ON)
+option(LITETYPE_ENABLE_ENCODER   "Enable encoder (Creator API)"     OFF)
+option(LITETYPE_ENABLE_STREAMIO  "Enable file stream I/O"           ON)
+option(LITETYPE_ENABLE_ITALIC    "Enable italic style support"       ON)
+option(LITETYPE_ENABLE_BOLD      "Enable bold style support"         ON)
+option(LITETYPE_ENABLE_DIAG      "Enable diagnostic logging"         ON)
+
+# ---- 核心源文件（始终编译） ----
 set(LITETYPE_SOURCES
     LiteType.c
-    LiteType_Def.h
-    # LBF 位图格式
-    LiteBitFile.c
-    LiteBitFileEncoder.c
-    LiteBitFileDecoder.c
-    # LVF 向量格式
-    LiteVecFile.c
-    LiteVecFileEncoder.c
-    LiteVecFileDecoder.c
-    # LCF 组合格式
-    LiteCombineFile.c
-    LiteCombineFileEncoder.c
-    LiteCombineFileDecoder.c
-    # 核心功能模块
+    LiteTypeConfig.h
     LiteBitCodec.c
     LiteTypeLoader.c
     LiteTypeLayout.c
-    LiteTypeCreator.c
     LiteTypeRaster.c
     LiteTypeRaster.h
-    # 平台抽象层
     LiteTypeSystem.c
     LiteTypeSystem.h
-    LiteTypeSystemWin32.c
-    #LiteTypeSystemRTT.c
-    # 公共工具
     LiteVecCommon.c
     UnicodeSection.c
     UnicodeSection.h
@@ -47,17 +38,65 @@ set(LITETYPE_SOURCES
     LiteTypeVarInt.h
 )
 
+# ---- LBF 位图格式 ----
+if(LITETYPE_ENABLE_LBF)
+    list(APPEND LITETYPE_SOURCES
+        LiteBitFile.c
+        LiteBitFile.h
+        LiteBitFileDecoder.c
+    )
+    if(LITETYPE_ENABLE_ENCODER)
+        list(APPEND LITETYPE_SOURCES LiteBitFileEncoder.c)
+    endif()
+endif()
+
+# ---- LVF 向量格式 ----
+if(LITETYPE_ENABLE_LVF)
+    list(APPEND LITETYPE_SOURCES
+        LiteVecFile.c
+        LiteVecFile.h
+        LiteVecFileDecoder.c
+    )
+    if(LITETYPE_ENABLE_ENCODER)
+        list(APPEND LITETYPE_SOURCES LiteVecFileEncoder.c)
+    endif()
+endif()
+
+# ---- LCF 组合格式 ----
+if(LITETYPE_ENABLE_LCF)
+    list(APPEND LITETYPE_SOURCES
+        LiteCombineFile.c
+        LiteCombineFile.h
+        LiteCombineFileDecoder.c
+    )
+    if(LITETYPE_ENABLE_ENCODER)
+        list(APPEND LITETYPE_SOURCES LiteCombineFileEncoder.c)
+    endif()
+endif()
+
+# ---- 编码器（Creator API） ----
+if(LITETYPE_ENABLE_ENCODER)
+    list(APPEND LITETYPE_SOURCES LiteTypeCreator.c)
+endif()
+
+# ---- 平台适配层 ----
+if(WIN32)
+    list(APPEND LITETYPE_SOURCES port/LiteTypeSystemWin32.c)
+else()
+    list(APPEND LITETYPE_SOURCES port/LiteTypeSystemRTT.c)
+endif()
+
 # ---- 定义静态库目标 ----
 add_library(LiteType STATIC ${LITETYPE_SOURCES})
 
 # ---- 包含目录 ----
 target_include_directories(LiteType
     PUBLIC
-        # 暴露当前目录以便外部包含 LiteType.h 等头文件
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
         $<INSTALL_INTERFACE:include/LiteType>
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/port
 )
 
 # ---- 编译选项 ----
@@ -73,9 +112,38 @@ else()
     )
 endif()
 
+# ---- 构建系统接管配置 ----
+set(LITETYPE_DEFS LITETYPE_CONFIGURED)
+
+if(LITETYPE_ENABLE_LBF)
+    list(APPEND LITETYPE_DEFS ENABLE_LITEBITFILE)
+endif()
+if(LITETYPE_ENABLE_LVF)
+    list(APPEND LITETYPE_DEFS ENABLE_LITEVECTORFILE)
+endif()
+if(LITETYPE_ENABLE_LCF)
+    list(APPEND LITETYPE_DEFS ENABLE_LITECOMBINEFILE)
+endif()
+if(LITETYPE_ENABLE_ENCODER)
+    list(APPEND LITETYPE_DEFS ENABLE_ENCODER)
+endif()
+if(LITETYPE_ENABLE_STREAMIO)
+    list(APPEND LITETYPE_DEFS ENABLE_STREAMIO)
+endif()
+if(LITETYPE_ENABLE_ITALIC)
+    list(APPEND LITETYPE_DEFS ENABLE_ITALIC)
+endif()
+if(LITETYPE_ENABLE_BOLD)
+    list(APPEND LITETYPE_DEFS ENABLE_BOLD)
+endif()
+if(LITETYPE_ENABLE_DIAG)
+    list(APPEND LITETYPE_DEFS LT_DIAG)
+endif()
+
+target_compile_definitions(LiteType PRIVATE ${LITETYPE_DEFS})
+
 # ---- 平台相关配置 ----
 if(WIN32)
-    # Windows 平台：定义 WIN32 宏
     target_compile_definitions(LiteType
         PRIVATE
             WIN32
@@ -86,5 +154,4 @@ if(WIN32)
 endif()
 
 # ---- 目标别名 ----
-# 方便其他项目通过名称引用
 add_library(LiteType::LiteType ALIAS LiteType)

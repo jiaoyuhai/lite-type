@@ -138,14 +138,14 @@ extern LT_UINT32    LiteCombineFile_Decoder_GetCount(LT_Decoder decoder);
  * @param decoder 解码器句柄
  * @return 最大高度值(像素或点)
  */
-extern LT_UINT16    LiteCombineFile_Decoder_GetMaxHeight(LT_Decoder decoder);
+extern LT_INT16     LiteCombineFile_Decoder_GetMaxHeight(LT_Decoder decoder);
 
 /**
  * @brief 获取解码器中所有子项的最大宽度
  * @param decoder 解码器句柄
  * @return 最大宽度值(像素或点)
  */
-extern LT_UINT16    LiteCombineFile_Decoder_GetMaxWidth(LT_Decoder decoder);
+extern LT_INT16     LiteCombineFile_Decoder_GetMaxWidth(LT_Decoder decoder);
 
 /**
  * @brief 设置解码器字体大小
