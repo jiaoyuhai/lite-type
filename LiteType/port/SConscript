@@ -4,10 +4,7 @@ cwd = GetCurrentDir()
 src = []
 CPPPATH = [cwd + '/../']
 
-if GetDepend('RT_USING_RTTHREAD'):
-    src += [cwd + '/LiteTypeSystemRTT.c']
-else:
-    src += [cwd + '/LiteTypeSystemWin32.c']
+src += [cwd + '/LiteTypeSystemRTT.c']
 
 group = DefineGroup('LiteTypePort', src, depend = ['PKG_USING_LITETYPE'], CPPPATH = CPPPATH)
 
