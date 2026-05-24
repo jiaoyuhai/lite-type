@@ -18,7 +18,7 @@ endif()
 
 # ---- 项目定义 ----
 project(LiteType
-    VERSION     1.0.0
+    VERSION     1.0.1
     DESCRIPTION "Lightweight font engine for bitmap and vector font processing"
     LANGUAGES   C CXX
 )

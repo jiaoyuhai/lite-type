@@ -1,6 +1,6 @@
 # LiteType
 
-`License: MIT` `Language: C / C++` `Version: 1.0.0` `Platform: Win32 | RT-Thread`
+`License: MIT` `Language: C / C++` `Version: 1.0.1` `Platform: Win32 | RT-Thread`
 
 轻量级跨平台字体引擎，面向嵌入式和资源受限场景优化。
 

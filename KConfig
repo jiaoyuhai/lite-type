@@ -12,8 +12,8 @@ if PKG_USING_LITETYPE
         prompt "LiteType version"
         default PKG_USING_LITETYPE_LATEST_VERSION
 
-        config PKG_USING_LITETYPE_V100
-            bool "v1.0.0"
+        config PKG_USING_LITETYPE_V101
+            bool "v1.0.1"
 
         config PKG_USING_LITETYPE_LATEST_VERSION
             bool "latest"

@@ -73,7 +73,7 @@ CAPTION "关于 LiteTypeCreater"
 FONT 9, "MS Shell Dlg", 0, 0, 0x1
 BEGIN
     ICON            IDR_MAINFRAME,IDC_STATIC,14,14,20,20
-    LTEXT           "LiteTypeCreater，1.0.0 版",IDC_STATIC,42,14,114,8,SS_NOPREFIX
+    LTEXT           "LiteTypeCreater，1.0.1 版",IDC_STATIC,42,14,114,8,SS_NOPREFIX
     LTEXT           "Copyright @2026",IDC_STATIC,42,26,114,8
     DEFPUSHBUTTON   "确定",IDOK,113,41,50,14,WS_GROUP
 END
@@ -81,7 +81,7 @@ END
 IDD_LITETYPECREATER_DIALOG DIALOGEX 0, 0, 564, 312
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_MINIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
 EXSTYLE WS_EX_APPWINDOW
-CAPTION "LiteType Creater v1.0.0"
+CAPTION "LiteType Creater v1.0.1"
 FONT 9, "MS Shell Dlg", 0, 0, 0x1
 BEGIN
     COMBOBOX        IDC_COMBO_INPUT,5,9,200,12,CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
@@ -167,8 +167,8 @@ IDR_MAINFRAME           ICON                    "res\\LiteTypeCreater.ico"
 //
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION 1,0,1,0
+ PRODUCTVERSION 1,0,1,0
  FILEFLAGSMASK 0x3fL
 #ifdef _DEBUG
  FILEFLAGS 0x1L
@@ -185,12 +185,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "WWD12"
             VALUE "FileDescription", "WWD12"
-            VALUE "FileVersion", "1.0.0"
+            VALUE "FileVersion", "1.0.1"
             VALUE "InternalName", "LiteTypeCreater.exe"
             VALUE "LegalCopyright", "(C)Gemsea。保留所有权利。"
             VALUE "OriginalFilename", "LiteTypeCreater.exe"
             VALUE "ProductName", "LiteTypeCreater"
-            VALUE "ProductVersion", "1.0.0"
+            VALUE "ProductVersion", "1.0.1"
         END
     END
     BLOCK "VarFileInfo"
