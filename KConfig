@@ -1,28 +1,18 @@
-config PKG_USING_LITETYPE
+
+# Kconfig file for package LiteType
+menuconfig PKG_USING_LITETYPE
     bool "LiteType: Lightweight font engine for embedded systems"
     default n
-    help
-        LiteType is a lightweight cross-platform font engine optimized
-        for embedded and resource-constrained scenarios. It supports
-        bitmap fonts (LBF), vector fonts (LVF), and combined fonts (LCF).
 
 if PKG_USING_LITETYPE
 
-    choice
-        prompt "LiteType version"
-        default PKG_USING_LITETYPE_LATEST_VERSION
-
-        config PKG_USING_LITETYPE_V101
-            bool "v1.0.1"
-
-        config PKG_USING_LITETYPE_LATEST_VERSION
-            bool "latest"
-
-    endchoice
+    config PKG_LITETYPE_PATH
+        string
+        default "/packages/multimedia/litetype"
 
     config PKG_USING_LITETYPE_STREAMIO
         bool "Enable file stream I/O"
-        default y
+        default n
         help
             Enable file stream I/O support. Required for loading fonts
             from filesystem. Disable this for memory-only usage.
@@ -79,5 +69,23 @@ if PKG_USING_LITETYPE
         default n
         help
             Build the basic sample demonstrating LiteType usage.
+
+    choice
+        prompt "Version"
+        default PKG_USING_LITETYPE_LATEST_VERSION
+        help
+            Select the package version
+
+        config PKG_USING_LITETYPE_V101
+            bool "v1.0.1"
+
+        config PKG_USING_LITETYPE_LATEST_VERSION
+            bool "latest"
+    endchoice
+
+    config PKG_LITETYPE_VER
+       string
+       default "v1.0.1"    if PKG_USING_LITETYPE_V101
+       default "latest"    if PKG_USING_LITETYPE_LATEST_VERSION
 
 endif
