@@ -1605,6 +1605,20 @@ static void test_scalemetric_helper_edge(void)
     TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-4, 2) == -2);
     /* 负数不能整除：-5/2 = -2.5 → ceil = -2（C 截断） */
     TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-5, 2) == -2);
+
+    /* 分母为负的异号 case（Issue1 补充验证） */
+    /* 5 / -2 = -2.5 → ceil = -2 */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)5, (LT_INT32)-2) == -2);
+    /* -5 / -2 = 2.5 → ceil = 3（双负同号，必须修正） */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-5, (LT_INT32)-2) == 3);
+    /* 7 / -3 = -2.33 → ceil = -2 */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)7, (LT_INT32)-3) == -2);
+    /* -7 / -3 = 2.33 → ceil = 3 */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-7, (LT_INT32)-3) == 3);
+    /* 整除 case：6 / -3 = -2 → ceil = -2（余数=0 无需修正） */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)6, (LT_INT32)-3) == -2);
+    /* 整除 case：-6 / -3 = 2 → ceil = 2 */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-6, (LT_INT32)-3) == 2);
 }
 
 int main(void)
