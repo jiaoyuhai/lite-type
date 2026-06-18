@@ -373,12 +373,12 @@ int LiteType_Layout_GetMetric(LTHANDLE layout, LT_UINT16 nCode, LT_Metric pMetri
     if (nRet != 0)
         return -1;
 
-    /* 缩放度量到当前字号 */
-    metric.width   = (LT_INT16)((LT_INT32)me->nSize * metric.width   / nMaxHeight);
-    metric.height  = (LT_INT16)((LT_INT32)me->nSize * metric.height  / nMaxHeight);
-    metric.xoffset = (LT_INT16)((LT_INT32)me->nSize * metric.xoffset / nMaxHeight);
-    metric.yoffset = (LT_INT16)((LT_INT32)me->nSize * metric.yoffset / nMaxHeight);
-    metric.advance = (LT_INT16)((LT_INT32)me->nSize * metric.advance / nMaxHeight);
+    /* 缩放度量到当前字号（向上取整，保证窄字符显示像素空间） */
+    metric.width   = LT_ScaleMetricValue(metric.width,   me->nSize, nMaxHeight);
+    metric.height  = LT_ScaleMetricValue(metric.height,  me->nSize, nMaxHeight);
+    metric.xoffset = LT_ScaleMetricValue(metric.xoffset, me->nSize, nMaxHeight);
+    metric.yoffset = LT_ScaleMetricValue(metric.yoffset, me->nSize, nMaxHeight);
+    metric.advance = LT_ScaleMetricValue(metric.advance, me->nSize, nMaxHeight);
 
     /* 应用 Bold/Italic 样式调整 */
     if (me->bBold)

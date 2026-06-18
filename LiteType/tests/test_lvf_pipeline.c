@@ -432,16 +432,11 @@ static int compareScaledMetricsAndStructure(LT_Outline source, LT_Outline actual
         return 0;
     }
 
-    expectedWidth = ((LT_INT32)normalizedMetric.width * decodeHeight) << 6;
-    expectedWidth /= LVF_REF_HEIGHT;
-    expectedHeight = ((LT_INT32)normalizedMetric.height * decodeHeight) << 6;
-    expectedHeight /= LVF_REF_HEIGHT;
-    expectedXOffset = ((LT_INT32)normalizedMetric.xoffset * decodeHeight) << 6;
-    expectedXOffset /= LVF_REF_HEIGHT;
-    expectedYOffset = ((LT_INT32)normalizedMetric.yoffset * decodeHeight) << 6;
-    expectedYOffset /= LVF_REF_HEIGHT;
-    expectedAdvance = ((LT_INT32)normalizedMetric.advance * decodeHeight) << 6;
-    expectedAdvance /= LVF_REF_HEIGHT;
+    expectedWidth    = LT_CEIL_DIV(((LT_INT32)normalizedMetric.width    * decodeHeight) << 6, LVF_REF_HEIGHT);
+    expectedHeight   = LT_CEIL_DIV(((LT_INT32)normalizedMetric.height   * decodeHeight) << 6, LVF_REF_HEIGHT);
+    expectedXOffset  = LT_CEIL_DIV(((LT_INT32)normalizedMetric.xoffset  * decodeHeight) << 6, LVF_REF_HEIGHT);
+    expectedYOffset  = LT_CEIL_DIV(((LT_INT32)normalizedMetric.yoffset  * decodeHeight) << 6, LVF_REF_HEIGHT);
+    expectedAdvance  = LT_CEIL_DIV(((LT_INT32)normalizedMetric.advance  * decodeHeight) << 6, LVF_REF_HEIGHT);
     expectedFontHeight = (LT_INT16)(decodeHeight << 6);
 
     if (abs((int)(actual->width - expectedWidth)) > 64) { LiteVec_Outline_Done(g_library, normalized); return 0; }

@@ -100,6 +100,34 @@ static __inline LT_UINT32 LiteType_CalcBitmapBufferSize(LT_UINT16 width, LT_UINT
 }
 
 /**
+ * @brief 按比例缩放度量字段（向上取整）
+ * @param raw   原始值（LT_INT16，像素）
+ * @param nSize 目标尺寸（LT_INT32）
+ * @param nRef  参考尺寸（LT_INT32）
+ * @return 缩放后的 LT_INT16 结果
+ * @note 公式：LT_CEIL_DIV((LT_INT32)raw * nSize, nRef)
+ *       避免 C 整数除法的截断（round-down）导致窄字符缺像素。
+ */
+static __inline LT_INT16 LT_ScaleMetricValue(LT_INT16 raw, LT_INT32 nSize, LT_INT32 nRef)
+{
+    return (LT_INT16)LT_CEIL_DIV((LT_INT32)raw * nSize, nRef);
+}
+
+/**
+ * @brief 按比例缩放 26.6 定点坐标（向上取整）
+ * @param pos26_6 源 26.6 定点坐标（LT_Pos = LT_INT16）
+ * @param nSize   目标尺寸（LT_INT32）
+ * @param nRef    参考尺寸（LT_INT32）
+ * @return 缩放后的 LT_Pos（26.6 定点）
+ * @note 公式：LT_CEIL_DIV((LT_INT32)pos26_6 * nSize, nRef)
+ *       适用于 LT_Outline 缩放：避免字形轮廓在缩放后被内缩导致变形。
+ */
+static __inline LT_Pos LT_ScaleOutlinePoint(LT_Pos pos26_6, LT_INT32 nSize, LT_INT32 nRef)
+{
+    return (LT_Pos)LT_CEIL_DIV((LT_INT32)pos26_6 * nSize, nRef);
+}
+
+/**
  * @brief 数据格式枚举 — 标识 LT_DataRec 中存储的数据类型
  */
 typedef enum {

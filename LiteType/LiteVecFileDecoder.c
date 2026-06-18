@@ -172,11 +172,12 @@ int LiteVecFile_Decoder_GetMetric(LT_Decoder decoder, LT_UINT16 nCode, LT_Metric
     if (LiteVecFile_Decoder_GetMetricRaw(me, nCode, &rawMetric) != 0) {
         return -1;
     }
-    metric->width   = (LT_INT16)((LT_INT32)rawMetric.width * nSize / me->ltInfoHeader.ltiFontHeight);
-    metric->height  = (LT_INT16)((LT_INT32)rawMetric.height * nSize / me->ltInfoHeader.ltiFontHeight);
-    metric->xoffset = (LT_INT16)((LT_INT32)rawMetric.xoffset * nSize / me->ltInfoHeader.ltiFontHeight);
-    metric->yoffset = (LT_INT16)((LT_INT32)rawMetric.yoffset * nSize / me->ltInfoHeader.ltiFontHeight);
-    metric->advance = (LT_INT16)((LT_INT32)rawMetric.advance * nSize / me->ltInfoHeader.ltiFontHeight);
+    /* 缩放度量到当前字号（向上取整，保证窄字符显示像素空间） */
+    metric->width   = LT_ScaleMetricValue((LT_INT16)rawMetric.width,   nSize, me->ltInfoHeader.ltiFontHeight);
+    metric->height  = LT_ScaleMetricValue((LT_INT16)rawMetric.height,  nSize, me->ltInfoHeader.ltiFontHeight);
+    metric->xoffset = LT_ScaleMetricValue((LT_INT16)rawMetric.xoffset, nSize, me->ltInfoHeader.ltiFontHeight);
+    metric->yoffset = LT_ScaleMetricValue((LT_INT16)rawMetric.yoffset, nSize, me->ltInfoHeader.ltiFontHeight);
+    metric->advance = LT_ScaleMetricValue((LT_INT16)rawMetric.advance, nSize, me->ltInfoHeader.ltiFontHeight);
     return 0;
 }
 /**

@@ -165,17 +165,17 @@ int LiteVec_Outline_NewByLT(LTHANDLE library, LT_Outline source, LT_INT16 fromHe
         outOutline->contours[i] = (LT_BYTE)source->contours[i];
     }
 
-    /* 逐点缩放坐标并拷贝标签 */
+    /* 逐点缩放坐标并拷贝标签（向上取整） */
     for (i = 0; i < source->n_points; i++)
     {
         /* 缩放 X 坐标：fromHeight -> LVF_REF_HEIGHT，并钳制范围 */
-        raw = (LT_INT16)(((((LT_INT32)source->points[i].x * toHeight26_6) / fromHeight26_6) >> 6));
+        raw = (LT_INT16)(LT_ScaleOutlinePoint(source->points[i].x, toHeight26_6, fromHeight26_6) >> 6);
         if (raw > COORD_MAX) raw = COORD_MAX;
         if (raw < COORD_MIN) raw = COORD_MIN;
         outOutline->points[i].x = (LVF_Pos)raw;
 
         /* 缩放 Y 坐标：fromHeight -> LVF_REF_HEIGHT，并钳制范围 */
-        raw = (LT_INT16)(((((LT_INT32)source->points[i].y * toHeight26_6) / fromHeight26_6) >> 6));
+        raw = (LT_INT16)(LT_ScaleOutlinePoint(source->points[i].y, toHeight26_6, fromHeight26_6) >> 6);
         if (raw > COORD_MAX) raw = COORD_MAX;
         if (raw < COORD_MIN) raw = COORD_MIN;
         outOutline->points[i].y = (LVF_Pos)raw;
@@ -184,14 +184,14 @@ int LiteVec_Outline_NewByLT(LTHANDLE library, LT_Outline source, LT_INT16 fromHe
         outOutline->tags[i] = source->tags[i];
     }
 
-    /* 若提供了度量输出，则缩放度量信息 */
+    /* 若提供了度量输出，则缩放度量信息（向上取整） */
     if (outMetric)
     {
-        outMetric->width   = (LVF_Width)  (((((LT_UINT32)source->width  * toHeight26_6) / fromHeight26_6) >> 6));
-        outMetric->height  = (LVF_Height) (((((LT_UINT32)source->height * toHeight26_6) / fromHeight26_6) >> 6));
-        outMetric->xoffset = (LVF_XOffset)(((((LT_INT32)source->xoffset * toHeight26_6) / fromHeight26_6) >> 6));
-        outMetric->yoffset = (LVF_YOffset)(((((LT_INT32)source->yoffset * toHeight26_6) / fromHeight26_6) >> 6));
-        outMetric->advance = (LVF_Advance)(((((LT_INT32)source->advance * toHeight26_6) / fromHeight26_6) >> 6));
+        outMetric->width   = (LVF_Width)  (LT_ScaleMetricValue(source->width,   toHeight26_6, fromHeight26_6) >> 6);
+        outMetric->height  = (LVF_Height) (LT_ScaleMetricValue(source->height,  toHeight26_6, fromHeight26_6) >> 6);
+        outMetric->xoffset = (LVF_XOffset)(LT_ScaleMetricValue(source->xoffset, toHeight26_6, fromHeight26_6) >> 6);
+        outMetric->yoffset = (LVF_YOffset)(LT_ScaleMetricValue(source->yoffset, toHeight26_6, fromHeight26_6) >> 6);
+        outMetric->advance = (LVF_Advance)(LT_ScaleMetricValue(source->advance, toHeight26_6, fromHeight26_6) >> 6);
     }
     return 0;
 }
@@ -225,13 +225,17 @@ int LiteType_Outline_NewByLVF(LTHANDLE library, LVF_Outline source, LT_INT16 toF
         outOutline->contours[i] = source->contours[i];
     }
 
-    /* 逐点缩放坐标并拷贝标签 */
+    /* 逐点缩放坐标并拷贝标签（向上取整） */
     for (i = 0; i < source->n_points; i++)
     {
-        /* 缩放 X 坐标：LVF_REF_HEIGHT -> toFontSize */
-        outOutline->points[i].x = (LT_Pos)(((LT_INT32)(LT_INT16)(source->points[i].x << 6) * toFontSize) / LVF_REF_HEIGHT);
-        /* 缩放 Y 坐标：LVF_REF_HEIGHT -> toFontSize */
-        outOutline->points[i].y = (LT_Pos)(((LT_INT32)(LT_INT16)(source->points[i].y << 6) * toFontSize) / LVF_REF_HEIGHT);
+        /* 缩放 X 坐标：LVF_REF_HEIGHT -> toFontSize（向上取整） */
+        outOutline->points[i].x = LT_ScaleOutlinePoint(
+            (LT_Pos)((LT_INT16)(source->points[i].x << 6)),
+            toFontSize, LVF_REF_HEIGHT);
+        /* 缩放 Y 坐标：LVF_REF_HEIGHT -> toFontSize（向上取整） */
+        outOutline->points[i].y = LT_ScaleOutlinePoint(
+            (LT_Pos)((LT_INT16)(source->points[i].y << 6)),
+            toFontSize, LVF_REF_HEIGHT);
         outOutline->tags[i] = source->tags[i];
     }
 

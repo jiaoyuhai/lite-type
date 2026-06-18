@@ -1,4 +1,4 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
@@ -1500,6 +1500,99 @@ static void test_decoded_metrics_with_different_fontheight(LT_UINT16 testFontHei
     LiteType_Done(library);
 }
 
+//-----------------------------------------------------------------------------
+// TC-PROD-NF-03: 度量缩放 round-up — 验证窄字符 width/advance 不会因 round-down 缺像素
+//-----------------------------------------------------------------------------
+static int test_fake_getmetric_narrow(LT_Decoder decoder, LT_UINT16 nCode, LT_Metric metric)
+{
+    (void)decoder;
+    (void)nCode;
+    /* 模拟窄字符 'i'/'l'/'I' 的原始度量（@ 参考高度 60） */
+    metric->width   = 5;   /* 5 像素原始宽度 */
+    metric->height  = 48;
+    metric->xoffset = -2;
+    metric->yoffset = 4;
+    metric->advance = 6;   /* 6 像素原始步进 */
+    return 0;
+}
+
+static void test_getmetric_roundup_narrow_char(void)
+{
+    LT_DecoderRec decoder;
+    LT_MetricRec metric;
+    LT_INT16 nSize = 12;             /* 目标字号 12px */
+    LT_INT16 nRef  = 60;             /* 参考高度 60px */
+    /* 期望 round-up：(raw * nSize + nRef - 1) / nRef */
+    /* width:   ceil(5 * 12 / 60) = ceil(1)   = 1 (整除，结果一致) */
+    /* advance: ceil(6 * 12 / 60) = ceil(1.2) = 2 (关键 case，round-down 会得 1) */
+
+    memset(&decoder, 0, sizeof(decoder));
+    memset(&metric, 0, sizeof(metric));
+    decoder.getmetric = test_fake_getmetric_narrow;
+    decoder.getmaxheight = NULL;
+    decoder.setfontsize = NULL;
+
+    /* 直接调用缩放辅助函数验证 round-up 行为 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)5, nSize, nRef) == 1);   /* 5*12/60 = 1 整除 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)6, nSize, nRef) == 2);   /* ceil(6*12/60)=2 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)7, nSize, nRef) == 2);   /* ceil(7*12/60)=2 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)9, nSize, nRef) == 2);   /* ceil(9*12/60)=2 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)11, nSize, nRef) == 3);  /* ceil(11*12/60)=3 */
+
+    /* 验证负向 offset 的 round-up 行为（向上取整保持符号） */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)-2, nSize, nRef) == 0);  /* ceil(-2*12/60)=0 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)4, nSize, nRef) == 1);   /* ceil(4*12/60)=1 */
+
+    (void)metric;
+    (void)decoder;
+}
+
+//-----------------------------------------------------------------------------
+// TC-PROD-NF-04: 轮廓点 26.6 定点 round-up — 验证 1 像素精度提升
+//-----------------------------------------------------------------------------
+static void test_outline_point_roundup_26_6(void)
+{
+    /* 源点 5.0 像素 = 5 << 6 = 320（26.6 定点）
+     * ref = 60, toFontSize = 12
+     * round-down: (320 * 12) / 60 = 64     (= 1.0 像素)
+     * round-up:   ceil((320 * 12) / 60) = 64  (整除，无差)
+     *
+     * 使用非整除 case：源点 5*64 = 320, toFontSize = 13, ref = 60
+     * round-down: (320 * 13) / 60 = 69  (1.078125)
+     * round-up:   ceil((320 * 13) / 60) = 70  (1.09375)
+     */
+    LT_Pos src = (LT_Pos)(5 << 6);
+
+    TEST_ASSERT(LT_ScaleOutlinePoint(src, 12, 60) == 64);
+    TEST_ASSERT(LT_ScaleOutlinePoint(src, 13, 60) == 70);
+    /* 零值保持 */
+    TEST_ASSERT(LT_ScaleOutlinePoint((LT_Pos)0, 13, 60) == 0);
+    /* 负向坐标：-5 像素 = -320, 缩放 12/60 → -64 */
+    TEST_ASSERT(LT_ScaleOutlinePoint((LT_Pos)(-5 << 6), 12, 60) == (LT_Pos)(-64));
+}
+
+//-----------------------------------------------------------------------------
+// TC-PROD-NF-05: 辅助函数边界 case — raw=0/极值/整除
+//-----------------------------------------------------------------------------
+static void test_scalemetric_helper_edge(void)
+{
+    /* raw = 0 → 0（任何比例） */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)0, 12, 60) == 0);
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)0, 100, 1) == 0);
+
+    /* 整除 case：raw=10, nSize=6, nRef=60 → 10*6/60 = 1（round-up 与 round-down 一致） */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)10, 6, 60) == 1);
+
+    /* 关键的"差一像素"case：raw=1, nSize=1, nRef=2 → round-down=0, round-up=1 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)1, 1, 2) == 1);
+
+    /* 缩放因子 1:1 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)42, 60, 60) == 42);
+
+    /* 大数值：raw=100, nSize=2, nRef=1 → 200（未溢出 LT_INT16 上限 32767） */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)100, 2, 1) == 200);
+}
+
 int main(void)
 {
     TestTimer timer;
@@ -1555,6 +1648,15 @@ int main(void)
 
     printf("  test_decoded_metrics_with_different_fontheight...\n");
     test_decoded_metrics_with_different_fontheight(40);
+
+    printf("  test_getmetric_roundup_narrow_char...\n");
+    test_getmetric_roundup_narrow_char();
+
+    printf("  test_outline_point_roundup_26_6...\n");
+    test_outline_point_roundup_26_6();
+
+    printf("  test_scalemetric_helper_edge...\n");
+    test_scalemetric_helper_edge();
 
     printTestSummaryTimed("GVF Codec Unit Tests", &timer);
     return g_nFailed > 0 ? 1 : 0;

@@ -3,6 +3,14 @@
 ## [未发布]
 
 ### 修复
+- 修复度量缩放除法 round-down 导致窄字符缺像素显示空间的 Bug
+  - 根因：度量（width/height/xoffset/yoffset/advance）和轮廓点（X/Y 26.6 定点）缩放使用 C 整数除法截断（round-down），对窄字符（如 `i`、`l`、`I`）的 width/advance 而言，少 1 像素就可能导致光栅化时显示空间不足、字形被裁剪
+  - 修复：全部改用 `LT_CEIL_DIV`（向上取整除法），保证像素空间充足
+  - 新增 `LT_ScaleMetricValue` / `LT_ScaleOutlinePoint` 两个 `static __inline` 辅助函数，统一向上取整语义
+  - 修改 LiteType.h（新增辅助函数）
+  - 修改 LiteTypeLayout.c（`LiteType_Layout_GetMetric`）
+  - 修改 LiteVecFileDecoder.c（`LiteVecFile_Decoder_GetMetric`）
+  - 修改 LiteVecCommon.c（`LiteVec_Outline_NewByLT` 和 `LiteType_Outline_NewByLVF`）
 - 修复 LCF 解码器 FindLoader 传入 NULL metric 导致解码永远失败的严重 Bug
   - 根因：Decode 函数调用 FindLoader 时传入 NULL metric，而 LBF/LVF 的 GetMetric 均检查 if (!metric) return -1
   - 修复：Decode 函数在栈上分配临时 GB_MetricRec 传入 FindLoader
