@@ -1539,9 +1539,11 @@ static void test_getmetric_roundup_narrow_char(void)
     TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)9, nSize, nRef) == 2);   /* ceil(9*12/60)=2 */
     TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)11, nSize, nRef) == 3);  /* ceil(11*12/60)=3 */
 
-    /* 验证负向 offset 的 round-up 行为（向上取整保持符号） */
-    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)-2, nSize, nRef) == 0);  /* ceil(-2*12/60)=0 */
-    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)4, nSize, nRef) == 1);   /* ceil(4*12/60)=1 */
+    /* 验证负向 offset 的 round-up 行为（C 截断对负数等价于 ceil） */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)-2, nSize, nRef) == 0);  /* ceil(-24/60)=ceil(-0.4)=0 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)-3, nSize, nRef) == 0);  /* ceil(-36/60)=ceil(-0.6)=0 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)-6, nSize, nRef) == -1); /* ceil(-72/60)=ceil(-1.2)=-1 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)4, nSize, nRef) == 1);   /* ceil(48/60)=ceil(0.8)=1 */
 
     (void)metric;
     (void)decoder;
@@ -1591,6 +1593,18 @@ static void test_scalemetric_helper_edge(void)
 
     /* 大数值：raw=100, nSize=2, nRef=1 → 200（未溢出 LT_INT16 上限 32767） */
     TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)100, 2, 1) == 200);
+
+    /* 负数边界 case — 验证 LT_CEIL_DIV 对负数的正确性 */
+    /* 负数能整除：-6*12/60 = -72/60 = -1.2 → ceil = -1（C 截断对负数等价于 ceil） */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)-6, 12, 60) == -1);
+    /* 负数不能整除：-5*12/60 = -60/60 = -1 → ceil = -1（整除） */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)-5, 12, 60) == -1);
+    /* 负数小数：-1*1/2 = -0.5 → ceil = 0（C 截断） */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)-1, 1, 2) == 0);
+    /* 负数能整除的关键 case：-4/2 = -2 → ceil = -2（不是 -1） */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-4, 2) == -2);
+    /* 负数不能整除：-5/2 = -2.5 → ceil = -2（C 截断） */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-5, 2) == -2);
 }
 
 int main(void)
