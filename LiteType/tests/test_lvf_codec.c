@@ -1619,6 +1619,14 @@ static void test_scalemetric_helper_edge(void)
     TEST_ASSERT(LT_CEIL_DIV((LT_INT32)6, (LT_INT32)-3) == -2);
     /* 整除 case：-6 / -3 = 2 → ceil = 2 */
     TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-6, (LT_INT32)-3) == 2);
+
+    /* 除零保护 case — b=0 时不触发 UB，返回 0 */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)5, (LT_INT32)0) == 0);
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)-5, (LT_INT32)0) == 0);
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)0, (LT_INT32)0) == 0);
+    /* 公共接口层除零保护 */
+    TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)100, 12, 0) == 0);
+    TEST_ASSERT(LT_ScaleOutlinePoint((LT_Pos)(5 << 6), 12, 0) == 0);
 }
 
 int main(void)
