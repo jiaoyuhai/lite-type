@@ -1627,6 +1627,17 @@ static void test_scalemetric_helper_edge(void)
     /* 公共接口层除零保护 */
     TEST_ASSERT(LT_ScaleMetricValue((LT_INT16)100, 12, 0) == 0);
     TEST_ASSERT(LT_ScaleOutlinePoint((LT_Pos)(5 << 6), 12, 0) == 0);
+
+    /* 副作用约束 case：当前宏约定 a/b 必须是"无副作用表达式"（多次求值结果一致）
+     * 以下 3 个 case 验证 b 是简单变量时，多次访问结果一致 → 数学上仍然正确 */
+    {
+        LT_INT32 b_simple = 60;
+        TEST_ASSERT(LT_CEIL_DIV((LT_INT32)5, b_simple) == 1);                  /* ceil(5/60)=1 */
+        TEST_ASSERT(LT_CEIL_DIV((LT_INT32)6, b_simple) == 1);                  /* ceil(6/60)=1 */
+        TEST_ASSERT(LT_CEIL_DIV((LT_INT32)7, b_simple) == 1);                  /* ceil(7/60)=1 */
+    }
+    /* 综合 case：宏展开 3 次访问 a 和 b，但所有调用方都是无副作用的简单表达式 */
+    TEST_ASSERT(LT_CEIL_DIV((LT_INT32)((LT_INT32)6 * 12), (LT_INT32)60) == 2); /* ceil(72/60)=2 */
 }
 
 int main(void)
